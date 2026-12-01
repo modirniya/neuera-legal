@@ -51,3 +51,7 @@ tmp/
 temp/
 # Internal working notes — never publish (this repo is public)
 RELEASE-*.md
+
+# Session-only design tooling (never published)
+.claude/skills/
+design-system/
