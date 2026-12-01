@@ -878,6 +878,26 @@
           ]
         }
       ]
+    },
+    "terms": {
+      "current_version": "2026-12-01",
+      "versions": [
+        {
+          "version": "2026-12-01",
+          "effective_date": "December 1, 2026",
+          "summary": "Initial Terms of Use for NetCloak Monitor, published with the app's first release. They say the app reports facts from Android's own record, that some figures are estimates and a case is not a finding that anything is wrong, and that what to change is the person's decision. The record stays on the phone, and copies the person sends elsewhere are theirs. Pro is an optional one-time purchase handled by Google Play. The app may not be used to watch someone else's phone without their knowledge. The app is provided as it is, liability is limited to what was paid for Pro, and California law governs.",
+          "file": "2026-12-01.html",
+          "highlights": [
+            "Facts from Android's own record, not advice; some figures are estimates",
+            "A case means an app acted unlike its usual, not that anything is wrong",
+            "The record stays on the phone; copies the person sends elsewhere are theirs",
+            "Pro: optional one-time purchase; payment and refunds through Google Play",
+            "Not to be used to watch someone else's phone without their knowledge",
+            "Provided as it is; liability limited to what was paid for Pro",
+            "Governed by California law"
+          ]
+        }
+      ]
     }
   }
 }
