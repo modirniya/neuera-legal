@@ -3,8 +3,21 @@
     "name": "NeuEra Apps",
     "description": "Studio-wide commitments that apply across every NeuEra Apps product",
     "data_charter": {
-      "current_version": "2026-11-12",
+      "current_version": "2026-11-28",
       "versions": [
+        {
+          "version": "2026-11-28",
+          "effective_date": "November 28, 2026",
+          "summary": "Odo’s entry in Section 4 is rewritten for Odo Cloud, the optional subscription that keeps a person’s records in step across their phones. Without Odo Cloud nothing changes: no collection of any kind. With it, the records are encrypted on the phone with a key only the user holds, so they are not readable by us. What Odo Cloud keeps that we can read is disclosed as Tier B with the reason an account and a subscription need it: the sign-in email and account identifier (and the Google account name the sign-in provider stores), the subscription status, and each encrypted record’s padded size, last sync time and deletion flag; with server logs kept 30 days, deletion markers 90 days, backups within 90 days, and accounts deleted on request or two years after last use while unsubscribed. The entry also discloses that versions with Odo Cloud start RevenueCat with an anonymous identifier, and that on Android the optional QR scan uses Google’s ML Kit, whose metrics follow Google’s practices rather than this Charter. No tier definition, operating rule, other app’s position or advertising disclosure changed.",
+          "file": "2026-11-28.html",
+          "highlights": [
+            "Odo entry in Section 4: Odo Cloud copies are end-to-end encrypted; we cannot read them",
+            "What Odo Cloud keeps that we can read is Tier B: email and account identifier, Google account name, subscription status, record sizes, sync times and deletion flags",
+            "Retention: logs 30 days, deletion markers 90 days, backups within 90 days, accounts on request or two years after last use while unsubscribed",
+            "RevenueCat starts with an anonymous identifier in versions with Odo Cloud; ML Kit on Android follows Google's practices",
+            "No change to the Tier A / Tier B definitions, the five operating rules, any other app's position, or the advertising disclosures"
+          ]
+        },
         {
           "version": "2026-11-12",
           "effective_date": "November 12, 2026",
@@ -458,8 +471,38 @@
     "name": "Odo - Simple Mileage Tracking",
     "description": "Privacy-first mileage tracking app for iOS and Android",
     "privacy": {
-      "current_version": "2025-11-28",
+      "current_version": "2026-11-28",
       "versions": [
+        {
+          "version": "2026-11-28",
+          "effective_date": "November 28, 2026",
+          "summary": "Adds Odo Cloud, the optional subscription that keeps your records in step across your phones. Without Odo Cloud nothing changes: nothing you enter leaves your phone. With it, your vehicles, trips, expenses, locations and synced settings are encrypted on your phone with a key only you hold, so we can’t read them. A new Section 5 lists what we can see (account email, sign-in method and identifier, the Google account name for Google sign-ins, subscription status, and the size, sync time and deletion flag of each encrypted record, plus server logs), the recovery key, the device checks, and the subscription component (RevenueCat) and Firebase libraries that start with the app in versions that include Odo Cloud. New sections say how to delete your Odo Cloud account (in the app, or by request at legal.neuera.app/odometer/delete-account), how long each item is kept (a retention table; unused accounts are deleted two years after last use while no subscription is active), and where Odo Cloud data is processed (the United States). Third parties now include Google (Firebase and Google Cloud), RevenueCat, Apple and Google as stores and sign-in providers, and Google ML Kit on Android for the optional QR scan. App Permissions now lists the camera, used only for that scan.",
+          "file": "2026-11-28.html",
+          "highlights": [
+            "Without Odo Cloud, still no collection: nothing you enter leaves your phone",
+            "Odo Cloud is optional and paid; records are end-to-end encrypted with a key only you hold",
+            "What we can see: account email, sign-in method and identifier, Google account name (Google sign-ins), subscription status, record sizes and sync times, server logs",
+            "Account deletion in the app or by request; backups age out within 7 and 90 days",
+            "Retention table; unused accounts deleted two years after last use while unsubscribed",
+            "Service providers: Google (Firebase and Google Cloud), RevenueCat, Apple and Google; ML Kit on Android for QR scanning",
+            "Camera permission, used only to scan a recovery-key QR code",
+            "Still no analytics, no crash reporting, no advertising"
+          ]
+        },
+        {
+          "version": "2026-10-30",
+          "effective_date": "October 30, 2026",
+          "summary": "Explains device backups: the phone's own Google or iCloud backup may include Odo's database; NeuEra Apps cannot access it. Sections 3 and 6 now agree on OpenStreetMap map tiles. No change to what Odo collects.",
+          "file": "2026-10-30.html",
+          "highlights": []
+        },
+        {
+          "version": "2026-09-23",
+          "effective_date": "September 23, 2026",
+          "summary": "Names NeuEra Apps LLC as the operator of Odo. No privacy practices changed.",
+          "file": "2026-09-23.html",
+          "highlights": []
+        },
         {
           "version": "2025-11-28",
           "effective_date": "November 28, 2025",
@@ -495,8 +538,36 @@
       ]
     },
     "terms": {
-      "current_version": "2025-11-28",
+      "current_version": "2026-11-28",
       "versions": [
+        {
+          "version": "2026-11-28",
+          "effective_date": "November 28, 2026",
+          "summary": "Adds Section 3, Odo Cloud Subscription: the app stays free without it; monthly and annual auto-renewing plans priced in the store; free trials; payment, renewal and the App Store’s 24-hour cancellation window; managing and cancelling in the store; refunds through the store (App Store charges through Apple); one subscription for all your phones on one account; what happens when it ends; the recovery key; availability and at least 30 days’ notice if Odo Cloud ends; and account deletion. Liability is now capped at the greater of six months of Odo Cloud payments or USD $100 and excludes indirect damages, replacing the $0 cap of a free-only app, and mandatory consumer law is preserved. Apple’s Licensed Application EULA is named for App Store downloads. Other sections are updated to match.",
+          "file": "2026-11-28.html",
+          "highlights": [
+            "New Section 3: Odo Cloud subscription terms (plans, trial, renewal, cancelling, refunds, recovery key, availability)",
+            "The app remains free; Odo Cloud is the only paid feature and is optional",
+            "Refunds through the store; App Store charges through Apple",
+            "At least 30 days' notice if Odo Cloud is ever ended",
+            "Liability cap: greater of 6 months of payments or USD $100; mandatory consumer law preserved",
+            "Apple's Licensed Application EULA applies to App Store downloads"
+          ]
+        },
+        {
+          "version": "2026-10-30",
+          "effective_date": "October 30, 2026",
+          "summary": "Matches the Privacy Policy on device backups: Data & Privacy notes that the phone's own Google or Apple device backup may include Odo's data, and Termination says an earlier device backup may still contain it after uninstalling. No other terms changed.",
+          "file": "2026-10-30.html",
+          "highlights": []
+        },
+        {
+          "version": "2026-09-23",
+          "effective_date": "September 23, 2026",
+          "summary": "Names NeuEra Apps LLC as the company that operates Odo and the party to these Terms. No other terms changed.",
+          "file": "2026-09-23.html",
+          "highlights": []
+        },
         {
           "version": "2025-11-28",
           "effective_date": "November 28, 2025",
@@ -531,6 +602,10 @@
           ]
         }
       ]
+    },
+    "account_deletion": {
+      "url": "https://legal.neuera.app/odometer/delete-account/",
+      "updated": "2026-11-28"
     }
   },
   "kalum": {

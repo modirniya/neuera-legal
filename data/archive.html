@@ -57,12 +57,36 @@
 
                 <article class="version-card current">
                     <div class="version-header">
-                        <h4>Version 2026-11-12</h4>
+                        <h4>Version 2026-11-28</h4>
                         <span class="current-badge">Current Version</span>
                     </div>
                     <div class="version-meta">
-                        <p><strong>Effective Date:</strong> November 12, 2026</p>
+                        <p><strong>Effective Date:</strong> November 28, 2026</p>
                         <p><strong>Status:</strong> Active</p>
+                    </div>
+                    <div class="version-summary">
+                        <p><strong>Summary:</strong> Odo&rsquo;s entry in Section 4 is rewritten for Odo Cloud, the optional subscription that keeps a person&rsquo;s records in step across their phones. Without Odo Cloud nothing changes: no collection of any kind. With it, the records are encrypted on the phone with a key only the user holds, so they are not readable by us. What Odo Cloud keeps that we can read is disclosed as Tier B with the reason an account and a subscription need it: the sign-in email and account identifier (and the Google account name the sign-in provider stores), the subscription status, and each encrypted record&rsquo;s padded size, last sync time and deletion flag; with server logs kept 30 days, deletion markers 90 days, backups within 90 days, and accounts deleted on request or two years after last use while unsubscribed. The entry also discloses that versions with Odo Cloud start RevenueCat with an anonymous identifier, and that on Android the optional QR scan uses Google&rsquo;s ML Kit, whose metrics follow Google&rsquo;s practices rather than this Charter. No tier definition, operating rule, other app&rsquo;s position or advertising disclosure changed.</p>
+                        <ul>
+                            <li>Odo entry in Section 4: Odo Cloud copies are end-to-end encrypted; we cannot read them</li>
+                            <li>What Odo Cloud keeps that we can read is Tier B: email and account identifier, Google account name, subscription status, record sizes, sync times and deletion flags</li>
+                            <li>Retention: logs 30 days, deletion markers 90 days, backups within 90 days, accounts on request or two years after last use while unsubscribed</li>
+                            <li>RevenueCat starts with an anonymous identifier in versions with Odo Cloud; ML Kit on Android follows Google's practices</li>
+                            <li>No change to the Tier A / Tier B definitions, the five operating rules, any other app's position, or the advertising disclosures</li>
+                        </ul>
+                    </div>
+                    <div class="version-actions">
+                        <a href="./versions/2026-11-28.html" class="btn btn-secondary">Read this version</a>
+                    </div>
+                </article>
+
+                <article class="version-card">
+                    <div class="version-header">
+                        <h4>Version 2026-11-12</h4>
+                        <span class="archived-badge">Archived</span>
+                    </div>
+                    <div class="version-meta">
+                        <p><strong>Effective Date:</strong> November 12, 2026</p>
+                        <p><strong>Status:</strong> Superseded by 2026-11-28</p>
                     </div>
                     <div class="version-summary">
                         <p><strong>Summary:</strong> Play Lounge’s entry in Section 4 is rewritten to say what the app keeps. It now discloses Play Lounge’s first Tier B record and the reason for it: a return counter that answers whether people come back, which no total can answer because a total cannot say that two visits were the same device. Each device makes a random identifier, not derived from the device, the network address or the person; the server keeps only a scrambled form of it, the platform, the first and last day it was seen and whether it came back within 7 and 28 days, deletes the record 90 days after the last visit, and joins it to nothing. The entry also names two things the previous version left out although the Privacy Policy already disclosed them: connection logs kept by the host for up to 30 days, and support messages deleted once resolved and at most after 90 days. No tier definition, operating rule, other app’s position or advertising disclosure changed.</p>
