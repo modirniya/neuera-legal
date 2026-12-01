@@ -852,5 +852,32 @@
         }
       ]
     }
+  },
+  "netcloak-monitor": {
+    "name": "NetCloak Monitor",
+    "description": "What your apps do overnight, in plain words. Your record stays on your phone",
+    "privacy": {
+      "current_version": "2026-12-01",
+      "versions": [
+        {
+          "version": "2026-12-01",
+          "effective_date": "December 1, 2026",
+          "summary": "Initial Privacy Policy for NetCloak Monitor, an Android app that shows what the apps on a phone do, especially overnight. With usage access, the app reads Android's own record of when apps ran, came to the screen and sent notifications, how much data each used, and when the screen was on, plus the battery's state and the names of installed apps. It keeps its copy in its private storage on the phone, with Android cloud backup and device transfer turned off. The app has no internet permission, no account and no servers, so nothing reaches NeuEra Apps. It carries no analytics, advertising or crash-reporting SDK. Two features let the person take the record off the phone themselves: a passphrase-locked record file, and Ask AI, which copies or shares a summary to an AI app of their choice, with app names replaced by labels by default and the key kept on the phone. Pro is sold through Google Play.",
+          "file": "2026-12-01.html",
+          "highlights": [
+            "Reads Android's usage record with usage access, which the person grants and can withdraw in Android's settings",
+            "Reads no content: no messages, notification text, web pages, files, photos, contacts or location",
+            "Keeps its record only on the phone; Android cloud backup and device transfer are turned off for it",
+            "No internet permission, no account, no servers; NeuEra Apps receives nothing",
+            "No analytics SDK, no advertising SDK, no crash reporting, no advertising identifier",
+            "Record file and Ask AI leave the phone only when the person sends them, to where they choose",
+            "Ask AI replaces app names with labels by default; the key stays on the phone",
+            "Pro is sold through Google Play; the app only asks the Play app whether it is owned",
+            "Data Charter: NeuEra holds neither a Tier A total nor a Tier B record from this app",
+            "Google Play Data safety: no data collected, no data shared"
+          ]
+        }
+      ]
+    }
   }
 }
