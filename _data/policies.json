@@ -3,8 +3,22 @@
     "name": "NeuEra Apps",
     "description": "Studio-wide commitments that apply across every NeuEra Apps product",
     "data_charter": {
-      "current_version": "2026-11-12",
+      "current_version": "2026-12-17",
       "versions": [
+        {
+          "version": "2026-12-17",
+          "effective_date": "December 17, 2026",
+          "summary": "Salon Ledger is renamed Chairtab, and its entry in Section 4 is brought in line with the app and with its Privacy Policy of December 17, 2026. Section 1 names Chairtab among the covered apps. The entry now covers salons of every kind and speaks of staff rather than techs; it is no longer described as a closed pilot. It adds to the Tier B list the sign-in accounts of the owner and of each linked phone at our sign-in provider, says that Google's Firebase Authentication runs sign-in on our behalf, and says that tickets are deleted when the owner deletes the salon in the app. The per-ticket entry time is no longer described as pilot-only: it measures the product and owners see it in their report, and it stays Tier B. No tier definition, operating rule, other app's position or advertising disclosure changed.",
+          "file": "2026-12-17.html",
+          "highlights": [
+            "Salon Ledger renamed Chairtab in Sections 1 and 4",
+            "Chairtab entry covers every kind of salon and speaks of staff; no closed-pilot wording",
+            "Sign-in accounts at the sign-in provider added to Chairtab's Tier B list; Firebase Authentication named",
+            "Tickets are deleted when the owner deletes the salon in the app",
+            "Per-ticket entry time no longer pilot-only; still Tier B",
+            "No change to the Tier A / Tier B definitions, the five operating rules, any other app's position, or the advertising disclosures"
+          ]
+        },
         {
           "version": "2026-11-12",
           "effective_date": "November 12, 2026",
