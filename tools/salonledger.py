@@ -460,7 +460,7 @@ def app_index() -> str:
                     </div>
                 </div>
                 <div class="product-hero__actions">
-                    <a href="https://modirniya.github.io/ledger.salon/" class="btn btn--outline">Website</a>
+                    <a href="https://chairtab.app/" class="btn btn--outline">Website</a>
                     <a href="/data/" class="btn btn--outline">Data Practices Charter</a>
                 </div>
             </div>
@@ -498,8 +498,8 @@ UL = lambda *ls: ("                    <ul>\n"
                   + "\n                    </ul>")
 
 MAIL = "<a href=\"mailto:hello@neuera.app\">hello@neuera.app</a>"
-WEBSITE = ("<a href=\"https://modirniya.github.io/ledger.salon/\">"
-           "modirniya.github.io/ledger.salon</a>")
+WEBSITE = ("<a href=\"https://chairtab.app/\">"
+           "chairtab.app</a>")
 
 PRIVACY = [
     ("introduction", "Introduction", P(
