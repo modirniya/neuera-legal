@@ -97,7 +97,7 @@
 
                 <section id="information-we-collect">
                     <h3>2. Information We Collect</h3>
-                    <p><strong>Without Odo Cloud, we do not collect any data from you.</strong> Odo has no analytics, no crash reporting and no advertising, with or without Odo Cloud.</p>
+                    <p><strong>Without Odo Cloud, we do not collect any data from you.</strong> Odo has no analytics of its own, no crash reporting and no advertising, with or without Odo Cloud. The Google and RevenueCat software that runs Odo Cloud handles some technical data itself; Sections 5 and 7 say what.</p>
                     <p>If you turn on Odo Cloud, we hold the account and subscription details listed in Section 5 (&ldquo;What we can see&rdquo;), and an encrypted copy of your records that we cannot read.</p>
 
                     <h4>Data You Enter Into the App</h4>
@@ -173,7 +173,7 @@
                         <li>how many encrypted records you have, their sizes (rounded up to a fixed block, so they don&rsquo;t reveal the length of a note), when each was last synced, and whether it is a marker for a record you deleted;</li>
                         <li>IP addresses and request details in our hosting provider&rsquo;s logs, and your account identifier in our server&rsquo;s own log lines for subscription checks and account deletion requests (never the content of your records).</li>
                     </ul>
-                    <p>We use this only to provide Odo Cloud: to sign you in, to check that your subscription is active, to keep your phones in step and to protect the service from abuse. We don&rsquo;t use it for advertising, we don&rsquo;t sell it, we don&rsquo;t send you marketing email, and we don&rsquo;t share it except with the service providers in Section 7.</p>
+                    <p>We use this only to provide Odo Cloud: to sign you in, to check that your subscription is active, to keep your phones in step, to protect the service from abuse, and to see overall subscription figures, such as how many are active. We don&rsquo;t use it for advertising, we don&rsquo;t sell it, we don&rsquo;t send you marketing email, and we don&rsquo;t share it except with the service providers in Section 7.</p>
 
                     <h4>Your Recovery Key</h4>
                     <p>When you turn on Odo Cloud, Odo shows you a recovery key. A new phone needs it to read your cloud copy. We don&rsquo;t have a copy and can&rsquo;t reset it. <strong>If you lose the recovery key and every phone that has Odo Cloud on it, your cloud copy can&rsquo;t be recovered by anyone, including us.</strong> The records still on any phone are not affected, and Odo&rsquo;s CSV export remains your own backup. Even without the key you can still delete the account (Section 10).</p>
@@ -185,7 +185,7 @@
                     <h4 id="cloud-versions">Versions That Include Odo Cloud</h4>
                     <p>In versions of Odo that include Odo Cloud:</p>
                     <ul>
-                        <li><strong>Google Firebase</strong>, which runs Odo Cloud&rsquo;s sign-in and storage, starts when the app opens, even if you never use Odo Cloud. Before you sign in it sends nothing you entered and no account information; it may request a device check as described above.</li>
+                        <li><strong>Google Firebase</strong>, which runs Odo Cloud&rsquo;s sign-in and storage, starts when the app opens, even if you never use Odo Cloud. Before you sign in it sends nothing you entered and no account information; it may request a device check as described above. Its requests carry technical details: your phone&rsquo;s model and system version, and which app and Firebase software is making the request. Google says it uses these to see which platforms and versions are in use, and never links them to a user or device identifier.</li>
                         <li><strong>RevenueCat</strong>, which manages subscriptions, starts only after you sign in to Odo Cloud, under your account identifier. It then receives technical details such as the app version, platform, your device&rsquo;s language and region settings, and your IP address, but no email address and nothing you entered. Odo turns off RevenueCat&rsquo;s collection of device and advertising identifiers.</li>
                     </ul>
                 </section>
@@ -196,9 +196,9 @@
                     <ul class="no-collect-list">
                         <li>Continuous location tracking or movement history</li>
                         <li>Your records in readable form (Odo Cloud copies are encrypted with a key only you hold)</li>
-                        <li>Device identifiers (IMEI, Android ID, advertising ID)</li>
-                        <li>Usage analytics or telemetry</li>
-                        <li>Crash reports or diagnostics</li>
+                        <li>Your phone&rsquo;s hardware or advertising identifiers (IMEI, Android ID, advertising ID)</li>
+                        <li>Analytics of how you use Odo</li>
+                        <li>Crash reports</li>
                         <li>Your contacts or phone number</li>
                         <li>Network activity or browsing data</li>
                         <li>Photos or media (we only store file paths you select)</li>
@@ -207,6 +207,7 @@
                         <li>Payment card or bank details (subscriptions are paid through the App Store or Google Play)</li>
                     </ul>
                     <p>Without Odo Cloud, Odo also collects no personal identification or contact information at all. With Odo Cloud, the only such information is what Section 5 lists under &ldquo;What We Can See&rdquo;.</p>
+                    <p>This list is about Odo and our servers. If you choose &ldquo;Sign in with Google&rdquo;, or scan a QR code on Android, Google may collect some of these kinds of data itself, such as a device identifier, usage data or a phone number you give Google. Section 7 explains.</p>
                     <p class="important-notice"><strong>NO LOCATION TRACKING:</strong> While Odo can capture optional location snapshots (a single GPS coordinate per entry), it does NOT track your movements, routes, or location history. All mileage is calculated from odometer readings you manually enter, not from GPS.</p>
                 </section>
 
@@ -224,8 +225,9 @@
                     <h4>For Odo Cloud</h4>
                     <ul>
                         <li><strong>Google (Firebase and Google Cloud), United States:</strong> sign-in, storage of the encrypted records, our server functions, backups and logs. Data is stored in Google&rsquo;s United States multi-region. Google processes it on our behalf under its data processing terms. See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy and Security in Firebase</a>.</li>
-                        <li><strong>RevenueCat, Inc., United States:</strong> manages subscriptions bought through Apple or Google. RevenueCat receives your account identifier and your Odo Cloud purchase history from the store, plus the technical details described in Section 5, which it receives only after you sign in. It acts as our service provider. See <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">RevenueCat&rsquo;s privacy policy</a>.</li>
+                        <li><strong>RevenueCat, Inc., United States:</strong> manages subscriptions bought through Apple or Google. RevenueCat receives your account identifier and your Odo Cloud purchase history from the store, plus the technical details described in Section 5, which it receives only after you sign in. It may work out your country from your IP address. It also gives us subscription figures, such as how many are active. It acts as our service provider. See <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">RevenueCat&rsquo;s privacy policy</a>.</li>
                         <li><strong>Apple and Google</strong> as the stores that take your payment, as sign-in providers if you choose &ldquo;Sign in with Apple&rdquo; or &ldquo;Sign in with Google&rdquo;, and as the providers of the device checks in Section 5. Their own privacy policies cover what they collect. If you sign in with an email link, Google sends that email for us.</li>
+                        <li><strong>Google sign-in (only if you choose &ldquo;Sign in with Google&rdquo;):</strong> you sign in with Google&rsquo;s own software and on Google&rsquo;s own pages. Google says this software may collect your name, email address, phone number, account identifier, a device identifier, your approximate location (estimated from your IP address, to prevent fraud), and other data, such as how sign-in is used. A phone number is involved only if you give one to Google, for example for its two-step verification. We receive only your email address, name, profile-picture link and account identifier. Google handles the rest under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">its own privacy policy</a>. To avoid this, sign in with Apple or an email link instead.</li>
                         <li><strong>Google ML Kit (Android only):</strong> when you add a phone to Odo Cloud you can scan a QR code showing your recovery key from another phone. On iPhone the code is read by Apple&rsquo;s Vision framework, part of iOS. On Android it is read by Google&rsquo;s ML Kit barcode scanner, which is built into the app and runs on the phone. Google states that ML Kit processes the image on the device and does not send the image, or what it read from it, to Google. Google also states that ML Kit sends Google metrics about how the scanner performs and how it is used, together with information about the device and the app and a per-installation identifier. That data goes to Google, not to us, and is handled under Google&rsquo;s own practices rather than ours. It happens only if you use the scanner.</li>
                     </ul>
                     <p>We may also disclose information where the law requires it.</p>
@@ -233,12 +235,12 @@
                     <h4>Services We Do NOT Use</h4>
                     <ul class="no-collect-list">
                         <li>No advertising networks (no ads)</li>
-                        <li>No analytics services (no Google Analytics or Firebase Analytics)</li>
+                        <li>No app analytics services (no Google Analytics or Firebase Analytics)</li>
                         <li>No crash reporting services</li>
                         <li>No social media integrations</li>
                         <li>No data brokers</li>
                     </ul>
-                    <p>Your trip data, expense data, and personal information are never sent to any third party in readable form. OpenStreetMap receives only what any map tile request carries: the tile coordinates of the area being displayed and your device&rsquo;s IP address.</p>
+                    <p>Your trip and expense records are never sent to any third party in readable form. The account and technical details that Google, Apple and RevenueCat handle for Odo Cloud are the ones described above and in Section 5. OpenStreetMap receives only what any map tile request carries: the tile coordinates of the area being displayed and your device&rsquo;s IP address.</p>
                 </section>
 
                 <section id="data-security">
@@ -384,7 +386,7 @@
                         <li>We will post the updated policy on our legal documents portal (<a href="https://legal.neuera.app">legal.neuera.app</a>) and keep earlier versions in the version history</li>
                         <li>The new version will be available from the app's Settings</li>
                     </ul>
-                    <p>Any changes will maintain our core principle: your records stay on your device, and anything that leaves it for Odo Cloud is encrypted with a key we don&rsquo;t have.</p>
+                    <p>Any changes will maintain our core principle: your records stay on your device, and any copy of them that leaves it for Odo Cloud is encrypted with a key we don&rsquo;t have.</p>
                 </section>
 
                 <section id="contact-us">
