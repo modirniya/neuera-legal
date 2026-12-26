@@ -142,7 +142,7 @@
                     <h4>2.5 Optional Permission-Gated Flows</h4>
                     <p>Some features require an operating-system permission and only run when you actively use them. We list these so it is clear what triggers them and what we receive:</p>
                     <ul>
-                        <li><strong>Import from contacts</strong> (iOS Contacts / Android <code>READ_CONTACTS</code>). When you tap "Import from contacts" we ask your operating system for access to your address book. We read only the name and phone number of the contact you select and save it as a Kalum saved contact on your device. We do not upload your address book to our servers.</li>
+                        <li><strong>Import from contacts</strong> (iOS Contacts / Android <code>READ_CONTACTS</code>). When you tap "Import from contacts" we ask your operating system for access to your address book. We read only the name and phone number of the contact you select and save it as a Kalum saved contact on your device. We do not upload your address book to our servers. On Android, if you have turned on Android's own device backup ("Back up to Google Drive" / Auto Backup), the operating system may include Kalum's on-device data &mdash; your saved contacts and recent numbers among it &mdash; in your personal backup to <strong>your own</strong> Google account. That backup is made and controlled by Android under your Google account and its terms, not by Kalum; we never receive it, and you can turn it off in your device's Android backup settings.</li>
                         <li><strong>Scan card during top-up</strong> (iOS Camera, optionally Photo Library). If you choose to scan a payment card during checkout, the Stripe mobile SDK opens your camera, recognizes the card number on-device, and sends the resulting card details directly to Stripe. We never see the card number or the image.</li>
                         <li><strong>Approximate location during a card payment</strong> (iOS Location When-In-Use). The Stripe mobile SDK may briefly request approximate location to satisfy card-network fraud-risk requirements. The location is used by Stripe; we do not receive or store it.</li>
                         <li><strong>Authorize a sensitive payment action</strong> (iOS Face ID / Touch ID, Android biometric prompt). The operating system evaluates your biometric on-device and returns only "succeeded" or "failed" to the app. We never receive your biometric data.</li>
@@ -173,7 +173,7 @@
 
                     <h4>2.10 Aggregate Refused-Call Measurement</h4>
                     <p>Sometimes our server declines to connect a call before dialling it. The most common reasons are that the destination is one we do not connect calls to (because it is a route that exists mainly to generate charges, a destination we cannot lawfully serve, or one we do not sell), that the balance does not cover the call, or that a safety limit applies, such as too many calls started too quickly or too many at once. When that happens, we add one to a running count recording the reason, the destination's country calling code and, as in Section 2.6, at most the first three digits of the national number. Where the refusal was about the route's cost, the count also records how many digits of the destination matched our cost list and, in broad bands, how far that cost exceeded our limit. The full number you dialled is not recorded, and neither is the fact that it was you who dialled it.</p>
-                    <p>As in Section 2.6, this carries <strong>no identifier, no time on any detailed count and no record of individual refusals</strong>; the only dated figures are the daily totals described in Section 2.12, which record the reason and nothing else. It cannot be connected to your account or to any call attempt, and it cannot be separated back out. A refused call is not charged to you. A refusal because of the destination is not a judgement about you: the same destination is refused for everyone.</p>
+                    <p>As in Section 2.6, this count carries <strong>no identifier, no time on any detailed count and no record of individual refusals</strong>; the only dated figures are the daily totals described in Section 2.12, which record the reason and nothing else. Separately from this count, declining or failing a request also writes a short-lived operational log entry that <strong>does</strong> name your account &mdash; see "Operational and security logs" in Section 2.13. It cannot be connected to your account or to any call attempt, and it cannot be separated back out. A refused call is not charged to you. A refusal because of the destination is not a judgement about you: the same destination is refused for everyone.</p>
                     <p>We use it to see which routes are being probed and how often, so that the list of refused destinations stays as short as the problem allows rather than growing by guesswork. It is not used to build a profile of you, to target advertising, or for any automated decision affecting you.</p>
                     <p>Because this data identifies no one, there is no record within it that we can retrieve or delete in response to an access or erasure request.</p>
 
@@ -204,6 +204,7 @@
                         <li><strong>Google Analytics for Firebase, on Android only.</strong> The Android app includes Google's Firebase Analytics library, which automatically collects app usage events (such as the app being opened for the first time, a session starting, or the app being updated) together with a pseudonymous app-instance identifier and device information such as the model and operating-system version, and sends them to Google. We do not log any events of our own to it and we do not connect it to your Kalum account. It is Google's measurement, follows Google's practices rather than the standard in Section 2.12, and is not anonymous in the way the totals above are. The iOS app does not include it.</li>
                         <li><strong>Crash diagnostics</strong> from Firebase Crashlytics, as described in Section 2.2.</li>
                         <li><strong>After-call ratings shared with Twilio.</strong> If you answer the after-call rating, it is also attached to that call's record at Twilio, as described in Sections 2.7 and 4.1.</li>
+                        <li><strong>Operational and security logs.</strong> Separately from the anonymous counts in Sections 2.6&ndash;2.10, our backend writes short-lived server logs so we can run the Service and prevent abuse. When we decline or fail a request &mdash; for example a call refused for insufficient balance, a safety limit, or a suspended account &mdash; the log line can name your account identifier and the reason, and the platform attaches a timestamp and a request identifier; some logs, such as those from our per-address rate limit, also record the network (IP) address the request came from. These logs are held by our logging provider, <strong>Axiom, Inc.</strong>, and are deleted automatically after <strong>30 days</strong>. We use them only to operate the Service, fix errors and prevent fraud and abuse (Section 3), never to profile you or for advertising. Unlike the measurements in Sections 2.6&ndash;2.10, these logs are not anonymous.</li>
                     </ul>
                 </section>
 
@@ -349,6 +350,11 @@
                                 <td><strong>Fly.io, Inc.</strong></td>
                                 <td>Cloud hosting for our backend and database</td>
                                 <td>All data described above, processed and stored on infrastructure operated by Fly.io</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Axiom, Inc.</strong></td>
+                                <td>Server log storage and search (operational and security logging)</td>
+                                <td>Account identifier, reason codes, request metadata (timestamp, request identifier) and, for some requests, the network (IP) address, as described in Section 2.13</td>
                             </tr>
                         </tbody>
                     </table>
@@ -523,6 +529,10 @@
                             <tr>
                                 <td>Crash logs (Firebase Crashlytics)</td>
                                 <td>Per Firebase Crashlytics defaults (typically 90 days)</td>
+                            </tr>
+                            <tr>
+                                <td>Operational and security logs (Axiom)</td>
+                                <td>30 days, then deleted automatically</td>
                             </tr>
                             <tr>
                                 <td>Running totals of the measurements in Sections 2.6&ndash;2.10</td>
