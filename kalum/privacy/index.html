@@ -115,11 +115,11 @@
                         <li><strong>Device and App Information:</strong> Operating system and version, app version, model information, and language preference, used to deliver correct app behavior and to investigate bugs.</li>
                         <li><strong>Device Attestation Tokens:</strong> Firebase App Check (Play Integrity on Android, DeviceCheck on iOS) generates a token confirming that requests come from a genuine, unmodified Kalum app. The token is verified by Firebase and does not identify you personally.</li>
                         <li><strong>Crash Diagnostics:</strong> If the app crashes, Firebase Crashlytics captures a stack trace, the device model, the OS version, and the app state at the moment of the crash. Crashlytics installation IDs are pseudonymous and not linked to your phone number by us.</li>
-                        <li><strong>Network Address:</strong> Your IP address is observed transiently when you connect, and is used for rate limiting and abuse prevention. We do not build a long-term profile from your IP.</li>
+                        <li><strong>Network Address:</strong> Your IP address is observed when you connect, and is used for rate limiting and abuse prevention. For some requests, such as one refused by a rate limit, it is also kept in our server logs for 30 days (Section 2.13). We do not build a long-term profile from your IP.</li>
                     </ul>
 
                     <h4>2.3 Information Stored on Your Device</h4>
-                    <p>The following data lives only on your device. It does not leave the device unless you explicitly send it (for example, in a customer-support email):</p>
+                    <p>The following data is stored on your device and is not sent to our servers by being stored there. It leaves the device only if you explicitly send it (for example, in a customer-support email) or if your phone's own backup includes it (Section 2.5):</p>
                     <ul>
                         <li><strong>Authentication Tokens:</strong> Encrypted and stored in your device's secure storage — iOS Keychain (hardware-backed where available) or Android EncryptedSharedPreferences (AES-256).</li>
                         <li><strong>Saved Contacts:</strong> A list of contacts you have added inside Kalum (name, phone number, country code). Contacts may be added manually or imported from your device's address book when you tap <strong>"Import from contacts"</strong> — see Section 2.5 for details.</li>
@@ -142,7 +142,7 @@
                     <h4>2.5 Optional Permission-Gated Flows</h4>
                     <p>Some features require an operating-system permission and only run when you actively use them. We list these so it is clear what triggers them and what we receive:</p>
                     <ul>
-                        <li><strong>Import from contacts</strong> (iOS Contacts / Android <code>READ_CONTACTS</code>). When you tap "Import from contacts" we ask your operating system for access to your address book. We read only the name and phone number of the contact you select and save it as a Kalum saved contact on your device. We do not upload your address book to our servers. On Android, if you have turned on Android's own device backup ("Back up to Google Drive" / Auto Backup), the operating system may include Kalum's on-device data &mdash; your saved contacts and recent numbers among it &mdash; in your personal backup to <strong>your own</strong> Google account. That backup is made and controlled by Android under your Google account and its terms, not by Kalum; we never receive it, and you can turn it off in your device's Android backup settings.</li>
+                        <li><strong>Import from contacts</strong> (iOS Contacts / Android <code>READ_CONTACTS</code>). When you tap "Import from contacts" we ask your operating system for access to your address book. We read only the name and phone number of the contact you select and save it as a Kalum saved contact on your device. We do not upload your address book to our servers. On Android, if you have turned on Android's own device backup ("Back up to Google Drive" / Auto Backup), the operating system may include Kalum's on-device data &mdash; your saved contacts and recent numbers among it &mdash; in your personal backup to <strong>your own</strong> Google account. That backup is made and controlled by Android under your Google account and its terms, not by Kalum; we never receive it, and you can turn it off in your device's Android backup settings. On iPhone, a backup you make to iCloud or to a computer may include the same data in the same way.</li>
                         <li><strong>Scan card during top-up</strong> (iOS Camera, optionally Photo Library). If you choose to scan a payment card during checkout, the Stripe mobile SDK opens your camera, recognizes the card number on-device, and sends the resulting card details directly to Stripe. We never see the card number or the image.</li>
                         <li><strong>Approximate location during a card payment</strong> (iOS Location When-In-Use). The Stripe mobile SDK may briefly request approximate location to satisfy card-network fraud-risk requirements. The location is used by Stripe; we do not receive or store it.</li>
                         <li><strong>Authorize a sensitive payment action</strong> (iOS Face ID / Touch ID, Android biometric prompt). The operating system evaluates your biometric on-device and returns only "succeeded" or "failed" to the app. We never receive your biometric data.</li>
@@ -201,10 +201,10 @@
                     <p>Section 2.12 applies only to the measurements in Sections 2.6 to 2.10. The following are kept or collected differently, and we list them so the difference is clear:</p>
                     <ul>
                         <li><strong>Records we need to run the service.</strong> Calls, purchases, refunds and accounts (Section 2.2) keep exact times, because billing, financial record-keeping and fraud prevention require them.</li>
-                        <li><strong>Google Analytics for Firebase, on Android only.</strong> The Android app includes Google's Firebase Analytics library, which automatically collects app usage events (such as the app being opened for the first time, a session starting, or the app being updated) together with a pseudonymous app-instance identifier and device information such as the model and operating-system version, and sends them to Google. We do not log any events of our own to it and we do not connect it to your Kalum account. It is Google's measurement, follows Google's practices rather than the standard in Section 2.12, and is not anonymous in the way the totals above are. The iOS app does not include it.</li>
+                        <li><strong>Google Analytics for Firebase, in older Android versions only.</strong> We removed Google's Firebase Analytics library from the Android app in version 26.11.2, released on November 5, 2026. Earlier Android versions include it: it automatically collects app usage events (such as the app being opened for the first time, a session starting, or the app being updated) together with a pseudonymous app-instance identifier and device information such as the model and operating-system version, and sends them to Google. We do not log any events of our own to it and we do not connect it to your Kalum account. It is Google's measurement, follows Google's practices rather than the standard in Section 2.12, and is not anonymous in the way the totals above are. If you have an earlier Android version, updating Kalum stops it. The iOS app does not include it.</li>
                         <li><strong>Crash diagnostics</strong> from Firebase Crashlytics, as described in Section 2.2.</li>
                         <li><strong>After-call ratings shared with Twilio.</strong> If you answer the after-call rating, it is also attached to that call's record at Twilio, as described in Sections 2.7 and 4.1.</li>
-                        <li><strong>Operational and security logs.</strong> Separately from the anonymous counts in Sections 2.6&ndash;2.10, our backend writes short-lived server logs so we can run the Service and prevent abuse. When we decline or fail a request &mdash; for example a call refused for insufficient balance, a safety limit, or a suspended account &mdash; the log line can name your account identifier and the reason, and the platform attaches a timestamp and a request identifier; some logs, such as those from our per-address rate limit, also record the network (IP) address the request came from. These logs are held by our logging provider, <strong>Axiom, Inc.</strong>, and are deleted automatically after <strong>30 days</strong>. We use them only to operate the Service, fix errors and prevent fraud and abuse (Section 3), never to profile you or for advertising. Unlike the measurements in Sections 2.6&ndash;2.10, these logs are not anonymous.</li>
+                        <li><strong>Operational and security logs.</strong> Separately from the anonymous counts in Sections 2.6&ndash;2.10, our backend writes short-lived server logs so we can run the Service and prevent abuse. When we decline or fail a request &mdash; for example a call refused for insufficient balance, a safety limit, or a suspended account &mdash; the log line can name your account identifier and the reason. Some lines about requests that succeed, such as a purchase being credited, name your account identifier too, and lines about calls can carry a call reference, the destination's country calling code and how many digits the number has. The platform attaches a timestamp and a request identifier; some logs, such as those from our per-address rate limit, also record the network (IP) address the request came from. These logs are held by our logging provider, <strong>Axiom, Inc.</strong>, and are deleted automatically after <strong>30 days</strong>. We use them only to operate the Service, fix errors and prevent fraud and abuse (Section 3), never to profile you or for advertising. Unlike the measurements in Sections 2.6&ndash;2.10, these logs are not anonymous.</li>
                     </ul>
                 </section>
 
@@ -327,7 +327,7 @@
                                 <td>Anonymous installation ID, device and OS version, stack traces, app state at crash</td>
                             </tr>
                             <tr>
-                                <td><strong>Google Analytics for Firebase</strong> (Google LLC) &mdash; Android app only</td>
+                                <td><strong>Google Analytics for Firebase</strong> (Google LLC) &mdash; Android versions before 26.11.2 only</td>
                                 <td>App usage events collected automatically by the Firebase library (Section 2.13)</td>
                                 <td>Pseudonymous app-instance identifier, device model, operating-system version, app version, and automatically collected events such as first open, session start and app update</td>
                             </tr>
@@ -354,7 +354,7 @@
                             <tr>
                                 <td><strong>Axiom, Inc.</strong></td>
                                 <td>Server log storage and search (operational and security logging)</td>
-                                <td>Account identifier, reason codes, request metadata (timestamp, request identifier) and, for some requests, the network (IP) address, as described in Section 2.13</td>
+                                <td>Account identifier, reason codes, call reference, destination country calling code and number length, request metadata (timestamp, request identifier) and, for some requests, the network (IP) address, as described in Section 2.13</td>
                             </tr>
                         </tbody>
                     </table>
@@ -365,7 +365,7 @@
                     <ul>
                         <li>Voice call audio flows directly between your device and Twilio's servers using encrypted media streams. Our servers never receive, decode, or store call audio.</li>
                         <li>Payment card details (PAN, CVV, expiry) are submitted from your device directly to Apple (iOS) or Stripe (Android, web). We never receive, process, or store card numbers.</li>
-                        <li>We do <strong>not</strong> integrate any advertising SDK, and no analytics SDK other than Google Analytics for Firebase in the Android app (Section 2.13): no Sentry, Mixpanel, Amplitude, AppsFlyer, Adjust, Facebook SDK, or similar.</li>
+                        <li>We do <strong>not</strong> integrate any advertising SDK or analytics SDK: no Google Analytics, Sentry, Mixpanel, Amplitude, AppsFlyer, Adjust, Facebook SDK, or similar. Android versions before 26.11.2 included Google Analytics for Firebase (Section 2.13).</li>
                     </ul>
 
                     <h4>4.2 Legal Requirements</h4>
@@ -387,6 +387,7 @@
                         <li><strong>Apple:</strong> <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">https://www.apple.com/legal/privacy/</a></li>
                         <li><strong>Stripe:</strong> <a href="https://stripe.com/privacy" target="_blank" rel="noopener">https://stripe.com/privacy</a></li>
                         <li><strong>Fly.io:</strong> <a href="https://fly.io/legal/privacy-policy" target="_blank" rel="noopener">https://fly.io/legal/privacy-policy</a></li>
+                        <li><strong>Axiom:</strong> <a href="https://axiom.co/privacy" target="_blank" rel="noopener">https://axiom.co/privacy</a></li>
                     </ul>
                     <p>We are not responsible for the privacy practices of these providers; we are responsible for the categories of data we share with them and the purposes of that sharing as described in this Privacy Policy.</p>
                 </section>
@@ -543,7 +544,7 @@
                                 <td>13 months, then combined into monthly totals kept indefinitely</td>
                             </tr>
                             <tr>
-                                <td>Google Analytics for Firebase (Android app only)</td>
+                                <td>Google Analytics for Firebase (Android versions before 26.11.2 only)</td>
                                 <td>Per the retention setting of our Google Analytics property, under Google's terms</td>
                             </tr>
                         </tbody>
@@ -679,7 +680,7 @@
                             <tr>
                                 <td>Saved contacts (manual or opt-in import)</td>
                                 <td>Quick dialing</td>
-                                <td>Local device only</td>
+                                <td>Your device, and your own device backup if you have one turned on (Section 2.5)</td>
                                 <td>Until you delete them or uninstall the app</td>
                             </tr>
                         </tbody>
