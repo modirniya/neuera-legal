@@ -976,8 +976,24 @@
     "name": "NetCloak Monitor",
     "description": "What your apps do overnight, in plain words. Your record stays on your phone",
     "privacy": {
-      "current_version": "2026-12-01",
+      "current_version": "2026-12-26",
       "versions": [
+        {
+          "version": "2026-12-26",
+          "effective_date": "December 26, 2026",
+          "summary": "Corrects and completes the policy for the app as people have it today. Nothing about what the app does changed with this version, and the app still has no internet permission. The first version left out some of what the app reads and keeps, said it only asks Google Play whether Pro is owned, said the key to the Ask AI labels is never part of what is sent when a saved record file held it, and said NeuEra holds no information about you from this app without naming what Google Play shows a seller.",
+          "file": "2026-12-26.html",
+          "highlights": [
+            "Reads: the names of screens and services in Android's record, lock, start-up and shutdown events, more battery readings, and which apps are keyboards, VPN apps or came with the phone",
+            "Keeps: names of apps since removed, when the app was opened, its settings, and whether Pro is owned, all on the phone",
+            "Record file: also holds the app's version, the date and a scrambled code for the phone; files saved by version 2026.12.2 or earlier also hold the key to the Ask AI labels",
+            "Ask AI: the summary includes the times of your nights and your time zone; Copy uses the phone's clipboard",
+            "Google Play: the app also asks the price, opens the purchase window, confirms the purchase and may ask for the rating card",
+            "What Google Play shows NeuEra about orders, installs, reviews and crashes is now listed",
+            "Deleting: the app goes on recording after Delete all history unless usage access is turned off or the app is uninstalled",
+            "Google's purchase library contains Google's own reporting code, which cannot connect to the internet from this app"
+          ]
+        },
         {
           "version": "2026-12-01",
           "effective_date": "December 1, 2026",
