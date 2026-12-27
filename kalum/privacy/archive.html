@@ -54,12 +54,38 @@
 
                 <article class="version-card current">
                     <div class="version-header">
-                        <h4>Version 2026-11-03</h4>
+                        <h4>Version 2026-12-26</h4>
                         <span class="current-badge">Current Version</span>
                     </div>
                     <div class="version-meta">
-                        <p><strong>Effective Date:</strong> November 3, 2026</p>
+                        <p><strong>Effective Date:</strong> December 26, 2026</p>
                         <p><strong>Status:</strong> Active</p>
+                    </div>
+                    <div class="version-summary">
+                        <p><strong>Summary:</strong> This version describes several things the previous one left out or got wrong; Kalum collects nothing new, but it now keeps one thing after an account is deleted. &sect;9 and &sect;14: when an account is deleted we keep a one-way code made from Apple&rsquo;s transaction number for each App Store purchase credited to it, so that the same purchase cannot be credited twice. &sect;2.13 and &sect;2.10 describe our operational and security logs, which can name an account, and &sect;4.1, &sect;5 and &sect;9 name Axiom, Inc., which stores them for 30 days. &sect;2.2 says an IP address can be in those logs. &sect;2.3, &sect;2.5 and &sect;14 say that a phone&rsquo;s own backup can include saved contacts and recent numbers. &sect;2.13, &sect;4.1 and &sect;9 say that Google Analytics for Firebase is only in Android versions before 26.11.2, released on November 5, 2026; it was removed from the app in that version.</p>
+                        <h5>Key Points:</h5>
+                        <ul>
+                            <li>&sect;9 and &sect;14: a one-way code of each credited App Store purchase is kept after account deletion, without the account, phone number, amount or date</li>
+                            <li>&sect;2.10 and &sect;2.13: server logs, separate from the anonymous counts, can name your account; some record an IP address (&sect;2.2)</li>
+                            <li>&sect;4.1, &sect;5 and &sect;9: Axiom, Inc. added as our log storage provider, with 30 days&rsquo; retention</li>
+                            <li>&sect;2.3, &sect;2.5 and &sect;14: your phone&rsquo;s own backup, on Android or iPhone, can include saved contacts and recent numbers</li>
+                            <li>&sect;2.13, &sect;4.1 and &sect;9: Google Analytics for Firebase only in Android versions before 26.11.2</li>
+                            <li>No change to your rights</li>
+                        </ul>
+                    </div>
+                    <div class="version-actions">
+                        <a href="./index.html" class="btn btn-primary">View Current Version</a>
+                    </div>
+                </article>
+
+                <article class="version-card">
+                    <div class="version-header">
+                        <h4>Version 2026-11-03</h4>
+                        <span class="archived-badge">Archived</span>
+                    </div>
+                    <div class="version-meta">
+                        <p><strong>Effective Date:</strong> November 3, 2026</p>
+                        <p><strong>Status:</strong> Superseded by 2026-12-26</p>
                     </div>
                     <div class="version-summary">
                         <p><strong>Summary:</strong> A new &sect;2.12 explains how we keep the anonymous measurements in &sect;2.6 to &sect;2.10. Besides running totals, which carry no date at all, we now keep one total per day for each kind of event, recording only the day, the kind of event and the number &mdash; no destination, country, platform or campaign. Our server sets the day and writes the totals in batches at most once an hour. &sect;2.12 also says what is never kept or logged, that test accounts are left out, that daily totals are kept for 13 months and then combined by month, and that small counts are shown as &ldquo;fewer than 3&rdquo;. &sect;2.8: landing-page visits are now counted per campaign with no date, where the previous version kept a count per campaign per day. This version also corrects two things the previous one got wrong. &sect;2.10 said we count only calls refused because the destination exists mainly to generate charges; in fact our server counts every call it declines to connect, for any of several reasons such as a balance too low for the call or a safety limit, and records up to the first three digits of the national number and, when the refusal was about cost, how many digits matched our cost list and a broad cost band. &sect;4.1 said Kalum uses no analytics SDK, but the Android app includes Google Analytics for Firebase; &sect;2.13, &sect;4.1 and &sect;9 now disclose it. &sect;2.13 also lists the other records that this measurement standard does not cover.</p>
@@ -74,7 +100,7 @@
                         </ul>
                     </div>
                     <div class="version-actions">
-                        <a href="./index.html" class="btn btn-primary">View Current Version</a>
+                        <a href="./versions/2026-11-03.html" class="btn btn-secondary">View Archived Copy</a>
                     </div>
                 </article>
 
