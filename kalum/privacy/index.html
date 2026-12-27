@@ -173,7 +173,7 @@
 
                     <h4>2.10 Aggregate Refused-Call Measurement</h4>
                     <p>Sometimes our server declines to connect a call before dialling it. The most common reasons are that the destination is one we do not connect calls to (because it is a route that exists mainly to generate charges, a destination we cannot lawfully serve, or one we do not sell), that the balance does not cover the call, or that a safety limit applies, such as too many calls started too quickly or too many at once. When that happens, we add one to a running count recording the reason, the destination's country calling code and, as in Section 2.6, at most the first three digits of the national number. Where the refusal was about the route's cost, the count also records how many digits of the destination matched our cost list and, in broad bands, how far that cost exceeded our limit. The full number you dialled is not recorded, and neither is the fact that it was you who dialled it.</p>
-                    <p>As in Section 2.6, this count carries <strong>no identifier, no time on any detailed count and no record of individual refusals</strong>; the only dated figures are the daily totals described in Section 2.12, which record the reason and nothing else. Separately from this count, declining or failing a request also writes a short-lived operational log entry that <strong>does</strong> name your account &mdash; see "Operational and security logs" in Section 2.13. It cannot be connected to your account or to any call attempt, and it cannot be separated back out. A refused call is not charged to you. A refusal because of the destination is not a judgement about you: the same destination is refused for everyone.</p>
+                    <p>As in Section 2.6, this count carries <strong>no identifier, no time on any detailed count and no record of individual refusals</strong>; the only dated figures are the daily totals described in Section 2.12, which record the reason and nothing else. Separately from this count, declining or failing a request also writes a short-lived operational log entry that <strong>does</strong> name your account &mdash; see "Operational and security logs" in Section 2.13. It cannot be connected to your account or to any call attempt, and it cannot be separated back out. A refused call is not charged to you. A refusal because of the destination is not a judgement about you: almost every such refusal is the same for everyone. There are two exceptions: for its first seven days an account cannot call the most expensive destinations, and some destinations in the European Union and European Economic Area cannot be called from an account whose phone number is from another country there.</p>
                     <p>We use it to see which routes are being probed and how often, so that the list of refused destinations stays as short as the problem allows rather than growing by guesswork. It is not used to build a profile of you, to target advertising, or for any automated decision affecting you.</p>
                     <p>Because this data identifies no one, there is no record within it that we can retrieve or delete in response to an access or erasure request.</p>
 
@@ -528,6 +528,10 @@
                                 <td>Indefinitely. When an account is deleted, we keep a one-way code (a hash) made from Apple's transaction number for each App Store purchase that was credited to it, so that the same purchase cannot be credited twice. The code is stored without your account, phone number, the amount or the date.</td>
                             </tr>
                             <tr>
+                                <td>Recent card payments of a deleted account</td>
+                                <td>180 days after the payment, then deleted. When you delete your account, we keep the payment reference, amount and time of its card payments with a coded form of your phone number (not the number itself), and whether a bank dispute about the payment has been reviewed. We use them only to apply our daily top-up limit, and to recognise a bank dispute if the same phone number signs up again. In that case a person at NeuEra Apps reviews the new account, which cannot top up by card until the review is closed.</td>
+                            </tr>
+                            <tr>
                                 <td>Family wallet membership, monthly limits and invite codes</td>
                                 <td>Deleted with your account; a member's spend stays on the owner's transaction record without a link to the member's calls</td>
                             </tr>
@@ -674,6 +678,12 @@
                                 <td>Stop the same purchase being credited twice</td>
                                 <td>NeuEra Apps</td>
                                 <td>Indefinitely, after account deletion; stored without your account, number, amount or date</td>
+                            </tr>
+                            <tr>
+                                <td>Recent card payments of a deleted account (reference, amount, time, coded phone number)</td>
+                                <td>Daily top-up limit; recognising bank disputes</td>
+                                <td>NeuEra Apps</td>
+                                <td>180 days after the payment</td>
                             </tr>
                             <tr>
                                 <td>Card details</td>
