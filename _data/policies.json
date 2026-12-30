@@ -17,6 +17,16 @@
           ]
         },
         {
+          "version": "2026-12-26",
+          "effective_date": "December 26, 2026",
+          "summary": "Section 5 now says that Google Analytics for Firebase is only in versions of Kalum's Android app before 26.11.2, released on November 5, 2026. It was removed from the app in that version. No tier definition, operating rule, other app's position or advertising disclosure changed.",
+          "file": "2026-12-26.html",
+          "highlights": [
+            "Section 5: Google Analytics for Firebase only in Kalum's Android versions before 26.11.2",
+            "No change to the Tier A / Tier B definitions, the five operating rules, any other app's position, or the advertising disclosures"
+          ]
+        },
+        {
           "version": "2026-12-18",
           "effective_date": "December 18, 2026",
           "summary": "Odo’s entry in Section 4 is rewritten for Odo Cloud, the optional subscription that keeps a person’s records in step across their phones. Without Odo Cloud nothing changes: no collection of any kind. With it, the records are encrypted on the phone with a key only the user holds, so they are not readable by us. What Odo Cloud keeps that we can read is disclosed as Tier B with the reason an account and a subscription need it: the sign-in email and account identifier (and the Google account name the sign-in provider stores), the subscription status, and each encrypted record’s padded size, last sync time and deletion flag; with server logs kept 30 days, deletion markers 90 days, backups within 90 days, and accounts deleted on request or two years after last use while unsubscribed. The entry also discloses that RevenueCat, the subscription provider, starts only after sign-in and under the account identifier, and that on Android the optional QR scan uses Google’s ML Kit, whose metrics follow Google’s practices rather than this Charter. No tier definition, operating rule, other app’s position or advertising disclosure changed.",
@@ -652,8 +662,22 @@
     "name": "Kalum",
     "description": "Prepaid VoIP international calling app",
     "privacy": {
-      "current_version": "2026-11-03",
+      "current_version": "2026-12-26",
       "versions": [
+        {
+          "version": "2026-12-26",
+          "effective_date": "December 26, 2026",
+          "summary": "This version describes several things the previous one left out or got wrong; Kalum collects nothing new, but it now keeps one thing after an account is deleted. §9 and §14: when an account is deleted we keep a one-way code made from Apple's transaction number for each App Store purchase credited to it, so that the same purchase cannot be credited twice. §2.13 and §2.10 describe our operational and security logs, which can name an account, and §4.1, §5 and §9 name Axiom, Inc., which stores them for 30 days. §2.2 says an IP address can be in those logs. §2.3, §2.5 and §14 say that a phone's own backup can include saved contacts and recent numbers. §2.13, §4.1 and §9 say that Google Analytics for Firebase is only in Android versions before 26.11.2, released on November 5, 2026; it was removed from the app in that version.",
+          "file": "2026-12-26.html",
+          "highlights": [
+            "§9 and §14: a one-way code of each credited App Store purchase is kept after account deletion, without the account, phone number, amount or date",
+            "§2.10 and §2.13: server logs, separate from the anonymous counts, can name your account; some record an IP address (§2.2)",
+            "§4.1, §5 and §9: Axiom, Inc. added as our log storage provider, with 30 days' retention",
+            "§2.3, §2.5 and §14: your phone's own backup, on Android or iPhone, can include saved contacts and recent numbers",
+            "§2.13, §4.1 and §9: Google Analytics for Firebase only in Android versions before 26.11.2",
+            "No change to your rights"
+          ]
+        },
         {
           "version": "2026-11-03",
           "effective_date": "November 3, 2026",
@@ -1002,8 +1026,24 @@
     "name": "NetCloak Monitor",
     "description": "What your apps do overnight, in plain words. Your record stays on your phone",
     "privacy": {
-      "current_version": "2026-12-01",
+      "current_version": "2026-12-26",
       "versions": [
+        {
+          "version": "2026-12-26",
+          "effective_date": "December 26, 2026",
+          "summary": "Corrects and completes the policy for the app as people have it today. Nothing about what the app does changed with this version, and the app still has no internet permission. The first version left out some of what the app reads and keeps, said it only asks Google Play whether Pro is owned, said the key to the Ask AI labels is never part of what is sent when a saved record file held it, and said NeuEra holds no information about you from this app without naming what Google Play shows a seller.",
+          "file": "2026-12-26.html",
+          "highlights": [
+            "Reads: the names of screens and services in Android's record, lock, start-up and shutdown events, more battery readings, and which apps are keyboards, VPN apps or came with the phone",
+            "Keeps: names of apps since removed, when the app was opened, its settings, and whether Pro is owned, all on the phone",
+            "Record file: also holds the app's version, the date and a scrambled code for the phone; files saved by version 2026.12.2 or earlier also hold the key to the Ask AI labels",
+            "Ask AI: the summary includes the times of your nights and your time zone; Copy uses the phone's clipboard",
+            "Google Play: the app also asks the price, opens the purchase window, confirms the purchase and may ask for the rating card",
+            "What Google Play shows NeuEra about orders, installs, reviews and crashes is now listed",
+            "Deleting: the app goes on recording after Delete all history unless usage access is turned off or the app is uninstalled",
+            "Google's purchase library contains Google's own reporting code, which cannot connect to the internet from this app"
+          ]
+        },
         {
           "version": "2026-12-01",
           "effective_date": "December 1, 2026",
