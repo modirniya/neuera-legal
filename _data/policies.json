@@ -636,8 +636,18 @@
     "name": "Kalum",
     "description": "Prepaid VoIP international calling app",
     "privacy": {
-      "current_version": "2026-12-26",
+      "current_version": "2026-12-30",
       "versions": [
+        {
+          "version": "2026-12-30",
+          "effective_date": "December 30, 2026",
+          "summary": "§2.10 said that a refused destination is refused for everyone. That is almost always so, and it now names three exceptions: for its first seven days an account cannot call the most expensive destinations, for its first day it also cannot call some destinations that are often used for fraud, and some destinations in the European Union and European Economic Area cannot be called from an account whose phone number is from another country there. Nothing else changed: what we collect, share and keep is the same.",
+          "file": "2026-12-30.html",
+          "highlights": [
+            "§2.10 corrected: three cases in which a destination is refused to some accounts and not to others",
+            "No change to what is collected, shared or kept, or to your rights"
+          ]
+        },
         {
           "version": "2026-12-26",
           "effective_date": "December 26, 2026",
