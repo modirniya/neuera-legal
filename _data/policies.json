@@ -829,8 +829,19 @@
     "name": "RPS Mafia",
     "description": "Free browser social deduction game with voice, for 5 to 12 players",
     "privacy": {
-      "current_version": "2026-10-30",
+      "current_version": "2026-12-31",
       "versions": [
+        {
+          "version": "2026-12-31",
+          "effective_date": "December 31, 2026",
+          "summary": "Two additions about our website, rpsociety.app. \"Who Else Is Involved\" now names GitHub, which hosts the website and, like any web host, receives your IP address when you open a page. \"Children\" now says that the age check applies to the online game, and that the role generator on the website has none, because it has no account, connects nobody to anyone else, and sends us none of the names or roles entered in it. Nothing else changed.",
+          "file": "2026-12-31.html",
+          "highlights": [
+            "GitHub is named as the host of the website",
+            "The website's role generator has no age check, and the policy says why",
+            "No new collection of any kind in this version"
+          ]
+        },
         {
           "version": "2026-10-30",
           "effective_date": "October 30, 2026",
