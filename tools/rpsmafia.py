@@ -8,7 +8,8 @@ dated version file for each. The rest of this site is hand-maintained HTML; this
 for one reason — the "current" page and its `versions/<date>.html` snapshot must be byte-identical
 in substance, and keeping two 30 KB documents in step by hand is how they drift apart.
 
-To publish a revision: add a new entry at the top of VERSIONS, set CURRENT to its date, edit the
+To publish a revision: add a new entry at the top of VERSIONS, set CURRENT and
+EFFECTIVE for that document to its date, edit the
 section bodies, and rerun. The previous version file is left untouched, which is the point of it.
 
 Everything stated here is checked against what the software actually does. If the app changes what
@@ -26,14 +27,32 @@ APP = "rpsmafia"
 APP_NAME = "RPS Mafia"
 SITE = "https://legal.neuera.app"
 
-CURRENT = "2026-10-30"
-EFFECTIVE = "October 30, 2026"
+# The two documents are versioned separately: a change to one does not re-date the other.
+CURRENT = {"privacy": "2026-12-31", "terms": "2026-10-30"}
+EFFECTIVE = {"privacy": "December 31, 2026", "terms": "October 30, 2026"}
 
 VERSIONS = {
     "privacy": [
         {
+            "version": "2026-12-31",
+            "effective_date": "December 31, 2026",
+            "summary": "Two additions about our website, rpsociety.app. \"Who Else Is Involved\" "
+                       "now names GitHub, which hosts the website and, like any web host, "
+                       "receives your IP address when you open a page. \"Children\" now says that "
+                       "the age check applies to the online game, and that the role generator on "
+                       "the website has none, because it has no account, connects nobody to "
+                       "anyone else, and sends us none of the names or roles entered in it. "
+                       "Nothing else changed.",
+            "file": "2026-12-31.html",
+            "highlights": [
+                "GitHub is named as the host of the website",
+                "The website's role generator has no age check, and the policy says why",
+                "No new collection of any kind in this version",
+            ],
+        },
+        {
             "version": "2026-10-30",
-            "effective_date": EFFECTIVE,
+            "effective_date": "October 30, 2026",
             "summary": "Game nights — the scheduled games that seat strangers together by voice — "
                        "are now for adults only, and this version says how that is enforced. "
                        "Reserving, moving or checking in to a game night needs an adult "
@@ -119,7 +138,7 @@ VERSIONS = {
     "terms": [
         {
             "version": "2026-10-30",
-            "effective_date": EFFECTIVE,
+            "effective_date": "October 30, 2026",
             "summary": "Game nights are now for adults only. The age section and the game-night "
                        "section say that reserving, moving or checking in to a game night needs "
                        "an adult declaration made on your device, that the server enforces it, "
@@ -259,6 +278,7 @@ FOOTER = """
                         <li><a href="/odometer/">Odo</a></li>
                         <li><a href="/kalum/">Kalum</a></li>
                         <li><a href="/salonledger/">Chairtab</a></li>
+                        <li><a href="/netcloak-monitor/">NetCloak Monitor</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -325,7 +345,7 @@ def article(kind: str, sections: list[tuple[str, str, str]], version: str) -> st
                     <h1>{doc_title}</h1>
                     <div class="document-meta">
                         <span class="version-badge">Version: <time datetime="{version}">{version}</time></span>
-                        <span class="effective-date">Effective Date: <time datetime="{version}">{EFFECTIVE}</time></span>
+                        <span class="effective-date">Effective Date: <time datetime="{version}">{EFFECTIVE[kind]}</time></span>
                     </div>
                 </header>
 
@@ -346,8 +366,8 @@ def current_page(kind: str, sections, title, description) -> str:
                 <div class="policy-meta">
                     <span class="current-badge">Current Version</span>
                     <div class="version-info">
-                        <span class="version-number">Version {CURRENT}</span>
-                        <span class="effective-date">Effective: {EFFECTIVE}</span>
+                        <span class="version-number">Version {CURRENT[kind]}</span>
+                        <span class="effective-date">Effective: {EFFECTIVE[kind]}</span>
                     </div>
                 </div>
                 <div class="policy-actions">
@@ -357,7 +377,7 @@ def current_page(kind: str, sections, title, description) -> str:
             </div>
 
 """
-        + article(kind, sections, CURRENT)
+        + article(kind, sections, CURRENT[kind])
         + """        </div>
     </main>
 """
@@ -377,7 +397,7 @@ def version_page(kind: str, sections, title, description, version: str) -> str:
             <div class="policy-header">
                 <div class="policy-meta">
                     <span class="version-number">Version {version}</span>
-                    <span class="effective-date">Effective: {EFFECTIVE}</span>
+                    <span class="effective-date">Effective: {EFFECTIVE[kind]}</span>
                 </div>
                 <div class="policy-actions">
                     <a href="../" class="btn btn-secondary">Current Version</a>
@@ -401,7 +421,7 @@ def archive_page(kind: str) -> str:
     label = "Privacy Policy" if kind == "privacy" else "Terms of Use"
     entries = ""
     for i, v in enumerate(VERSIONS[kind]):
-        badge = '<span class="current-badge">Current</span>' if v["version"] == CURRENT else ""
+        badge = '<span class="current-badge">Current</span>' if v["version"] == CURRENT[kind] else ""
         highs = "\n".join(
             f"                            <li>{html.escape(h)}</li>" for h in v["highlights"]
         )
@@ -495,8 +515,8 @@ def app_index() -> str:
                 <div class="legal-callout">
                     <div>
                         <h2>Legal documents</h2>
-                        <p>Current Privacy Policy and Terms of Use, version {CURRENT}, effective
-                        {EFFECTIVE} — with the full version history of both.</p>
+                        <p>Current Privacy Policy, version {CURRENT["privacy"]}, and Terms of Use, version
+                        {CURRENT["terms"]} — with the full version history of both.</p>
                     </div>
                     <div class="legal-callout__links">
                         <a href="/{APP}/privacy/" class="btn btn--outline btn--sm">Privacy policy</a>
@@ -693,6 +713,8 @@ PRIVACY = [
         "with Google, Google necessarily knows you did.",
         "<strong>Apple</strong> — if, and only if, you choose Sign in with Apple.",
         "<strong>Fly.io</strong> — hosts the game server, the database and the voice server.",
+        "<strong>GitHub</strong> — hosts the website at rpsociety.app. Like any web host, it "
+        "receives your IP address when you open a page. The game itself is not hosted there.",
     ) + "\n" + P(
         "We may also disclose information where the law requires it, or where it is necessary to "
         "investigate a credible threat to someone's safety. We have no interest in doing so beyond "
@@ -743,6 +765,9 @@ PRIVACY = [
         "player whose answer puts them below that age never gets as far as an account. If you "
         "believe a child is using the game anyway, write to "
         "<a href=\"mailto:hello@neuera.app\">hello@neuera.app</a> and we will delete the account.",
+        "The age check applies to the online game. The role generator on our website has no age "
+        "check, because it has no account, connects nobody to anyone else, and sends us none of "
+        "the names or roles entered in it.",
     )),
 
     ("security", "Security", P(
@@ -1052,13 +1077,13 @@ def main() -> None:
 
     w(f"{APP}/privacy/index.html",
       current_page("privacy", PRIVACY, PRIVACY_TITLE, PRIVACY_DESC))
-    w(f"{APP}/privacy/versions/{CURRENT}.html",
-      version_page("privacy", PRIVACY, PRIVACY_TITLE, PRIVACY_DESC, CURRENT))
+    w(f"{APP}/privacy/versions/{CURRENT['privacy']}.html",
+      version_page("privacy", PRIVACY, PRIVACY_TITLE, PRIVACY_DESC, CURRENT["privacy"]))
     w(f"{APP}/privacy/archive.html", archive_page("privacy"))
 
     w(f"{APP}/terms/index.html", current_page("terms", TERMS, TERMS_TITLE, TERMS_DESC))
-    w(f"{APP}/terms/versions/{CURRENT}.html",
-      version_page("terms", TERMS, TERMS_TITLE, TERMS_DESC, CURRENT))
+    w(f"{APP}/terms/versions/{CURRENT['terms']}.html",
+      version_page("terms", TERMS, TERMS_TITLE, TERMS_DESC, CURRENT["terms"]))
     w(f"{APP}/terms/archive.html", archive_page("terms"))
 
     # Register the app in the shared metadata file.
@@ -1067,8 +1092,8 @@ def main() -> None:
     meta[APP] = {
         "name": APP_NAME,
         "description": "Free browser social deduction game with voice, for 5 to 12 players",
-        "privacy": {"current_version": CURRENT, "versions": VERSIONS["privacy"]},
-        "terms": {"current_version": CURRENT, "versions": VERSIONS["terms"]},
+        "privacy": {"current_version": CURRENT["privacy"], "versions": VERSIONS["privacy"]},
+        "terms": {"current_version": CURRENT["terms"], "versions": VERSIONS["terms"]},
     }
     meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("  updated _data/policies.json")
