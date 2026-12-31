@@ -636,8 +636,19 @@
     "name": "Kalum",
     "description": "Prepaid VoIP international calling app",
     "privacy": {
-      "current_version": "2026-12-30",
+      "current_version": "2027-01-01",
       "versions": [
+        {
+          "version": "2027-01-01",
+          "effective_date": "January 1, 2027",
+          "summary": "§9 and §14 announce one change that starts on February 18, 2027. When an account is deleted on or after that day, we keep its card payments for 180 days after each payment: the payment reference, amount and time, a coded form of the phone number (not the number itself), and whether a bank dispute about the payment has been reviewed. We use them only to apply our daily top-up limit and to recognise a bank dispute if the same phone number signs up again; a person then reviews the new account, which cannot top up by card until the review is closed. Nothing else changed.",
+          "file": "2027-01-01.html",
+          "highlights": [
+            "§9, §14: from February 18, 2027, card payments of a deleted account are kept for 180 days",
+            "Used only for the daily top-up limit and to recognise bank disputes",
+            "Accounts deleted before that day are not affected"
+          ]
+        },
         {
           "version": "2026-12-30",
           "effective_date": "December 30, 2026",
