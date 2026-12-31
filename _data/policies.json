@@ -1010,8 +1010,19 @@
     "name": "NetCloak Monitor",
     "description": "What your apps do overnight, in plain words. Your record stays on your phone",
     "privacy": {
-      "current_version": "2026-12-26",
+      "current_version": "2026-12-31",
       "versions": [
+        {
+          "version": "2026-12-31",
+          "effective_date": "December 31, 2026",
+          "summary": "Covers version 2026.12.3 of the app, which asks Google Play about a purchase in the background so that a slow or interrupted purchase still unlocks Pro. This version adds what the app keeps on the phone for that, when it asks, and what stays after Delete all history. The app still has no internet permission, and nothing more leaves the phone.",
+          "file": "2026-12-31.html",
+          "highlights": [
+            "Keeps, from version 2026.12.3: when a purchase that is still waiting was started, when the app last asked Google Play in the background, and whether Google Play has answered yet, all on the phone",
+            "Google Play: from version 2026.12.3 the app also asks in the background, until Google Play has first answered and while a purchase is still waiting",
+            "Deleting: from version 2026.12.3, that you own Pro and when a waiting purchase was started stay on the phone after Delete all history"
+          ]
+        },
         {
           "version": "2026-12-26",
           "effective_date": "December 26, 2026",
